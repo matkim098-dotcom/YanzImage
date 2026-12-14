@@ -10,6 +10,8 @@
   "dependencies": {
     "express": "^4.21.2",
     "cors": "^2.8.5",
-    "replicate": "^1.0.1"
+    "replicate": "^1.0.1",
+    "multer": "^2.0.2",
+    "express-rate-limit": "^8.1.0"
   }
 }
