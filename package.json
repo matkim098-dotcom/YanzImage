@@ -1,0 +1,15 @@
+
+{
+  "name": "neon-uhd-studio",
+  "version": "1.0.0",
+  "description": "NEON UHD STUDIO AI Image Enhancer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "replicate": "^1.0.1"
+  }
+}
