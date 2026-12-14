@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YANZ STUDIO</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, #123b78 0%, transparent 42%),
+    #050914;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  padding: 25px 16px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px, 7vw, 42px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: white;
+  text-shadow: 0 0 18px #168cff;
+}
+
+.logo span {
+  color: #269cff;
+}
+
+.subtitle {
+  color: #91a9c8;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-top: 12px;
+}
+
+.panel {
+  background: rgba(13, 27, 49, 0.85);
+  border: 1px solid rgba(54, 153, 255, 0.3);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 0 35px rgba(0, 119, 255, 0.12);
+}
+
+.upload {
+  border: 2px dashed #287dc9;
+  border-radius: 16px;
+  min-height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(21, 67, 112, 0.15);
+}
+
+.upload img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+.upload-content {
+  padding: 25px;
+}
+
+.upload-content h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.upload-content p {
+  color: #8ca9c9;
+  font-size: 12px;
+}
+
+.upload-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+#fileInput {
+  display: none;
+}
+
+.enhance-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 18px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #0878ff, #35baff);
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(0, 130, 255, 0.35);
+}
+
+.enhance-btn:active {
+  transform: scale(0.98);
+}
+
+.result-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin: 28px 0 13px;
+}
+
+.result {
+  min-height: 130px;
+  border-radius: 15px;
+  border: 1px solid #203c60;
+  background: #081323;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #7891ad;
+  text-align: center;
+  padding: 15px;
+}
+
+.result img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+.download {
+  display: none;
+  width: 100%;
+  padding: 15px;
+  margin-top: 13px;
+  background: white;
+  color: #0758a9;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 800;
+  border-radius: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #617995;
+  font-size: 11px;
+  margin-top: 28px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">YANZ<span>UHD</span></div>
+  <div class="subtitle">AI IMAGE ENHANCEMENT STUDIO</div>
+</header>
+
+<main class="panel">
+
+  <label class="upload" for="fileInput">
+    <div class="upload-content" id="uploadContent">
+      <div class="upload-icon">＋</div>
+      <h3>SELECT YOUR IMAGE</h3>
+      <p>Tap here to import your photo</p>
+    </div>
+    <img id="preview" style="display:none">
+  </label>
+
+  <input type="file" id="fileInput" accept="image/*">
+
+  <button class="enhance-btn" id="enhanceBtn">
+    ✦ ENHANCE
+  </button>
+
+  <div class="result-title">ENHANCED RESULT</div>
+
+  <div class="result" id="result">
+    Your enhanced image will appear here.
+  </div>
+
+  <a class="download" id="downloadBtn" download="neon-uhd-result.png">
+    DOWNLOAD IMAGE
+  </a>
+
+</main>
+
+<footer>
+  YANZ UHD STUDIO © 2026
+</footer>
+
+</div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+const uploadContent = document.getElementById('uploadContent');
+const enhanceBtn = document.getElementById('enhanceBtn');
+const result = document.getElementById('result');
+const downloadBtn = document.getElementById('downloadBtn');
+
+let selectedImage = null;
+
+fileInput.addEventListener('change', function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('Please select an image.');
+    return;
+  }
+
+  selectedImage = file;
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = 'block';
+  uploadContent.style.display = 'none';
+
+  result.textContent = 'Ready to enhance your image.';
+  downloadBtn.style.display = 'none';
+});
+
+enhanceBtn.addEventListener('click', function() {
+  if (!selectedImage) {
+    alert('Please select an image first.');
+    return;
+  }
+
+  alert('AI enhancement backend belum disambungkan. Kita akan sambungkannya dalam langkah seterusnya.');
+});
+</script>
+</body>
+</html>
